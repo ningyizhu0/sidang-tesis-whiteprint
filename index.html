@@ -809,6 +809,34 @@ table.tbl{width:100%;border-collapse:collapse;font-family:var(--font-sans);font-
   .slide.is-active .s-rule{animation:none!important;transform:none!important}
 }
 
+/* ---------- floating dock: switch slide group (MAIN / LAMPIRAN) ---------- */
+.slide-dock{
+  position:fixed;left:50%;bottom:10px;transform:translateX(-50%);
+  z-index:60;display:flex;align-items:stretch;
+  background:rgba(255,255,255,.94);border:1px solid var(--ink);
+  box-shadow:0 2px 12px rgba(10,30,70,.14);
+  font-family:var(--font-mono);user-select:none;
+}
+.slide-dock .dock-tag{
+  display:flex;align-items:center;padding:0 10px;
+  font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);border-right:1px solid var(--line);
+}
+.slide-dock .dock-btn{
+  display:flex;align-items:center;gap:7px;cursor:pointer;
+  padding:8px 14px;border:0;border-right:1px solid var(--line);
+  background:transparent;color:var(--ink);font:inherit;line-height:1;
+  transition:background .18s var(--ease-smooth),color .18s var(--ease-smooth);
+}
+.slide-dock .dock-btn:last-child{border-right:0}
+.slide-dock .dock-btn b{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.slide-dock .dock-btn span{font-size:9.5px;letter-spacing:.06em;color:var(--ink-3)}
+.slide-dock .dock-btn:hover{background:var(--paper-2)}
+.slide-dock .dock-btn.is-on{background:var(--ink);color:#fff}
+.slide-dock .dock-btn.is-on span{color:rgba(255,255,255,.72)}
+.slide-dock .dock-btn:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+@media print{.slide-dock{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -830,6 +858,12 @@ table.tbl{width:100%;border-collapse:collapse;font-family:var(--font-sans);font-
       <div class="sup-card anim-fade-up anim-delay-1" data-anim="fade-up">
         <div class="sup-role">DOSEN PEMBIMBING</div>
         <div class="sup-name">Prof. Dr. Drs. Fatchur Rohman, M.Si.</div>
+        <div class="sup-inst">Pascasarjana FEB Universitas Brawijaya</div>
+      </div>
+      <div class="sup-card anim-fade-up anim-delay-1" data-anim="fade-up" style="margin-top:12px">
+        <div class="sup-role">DOSEN PENGUJI</div>
+        <div class="sup-name" style="font-size:21px">Raditha Dwi Vata Hapsari, SE., M.M., Ph.D.</div>
+        <div class="sup-name" style="font-size:21px;margin-top:2px">Ida Yulianti, SE., MBA., M.M., Ph.D.</div>
         <div class="sup-inst">Pascasarjana FEB Universitas Brawijaya</div>
       </div>
     </div>
@@ -1623,15 +1657,15 @@ table.tbl{width:100%;border-collapse:collapse;font-family:var(--font-sans);font-
 <!-- ============================================================
      17 · KESIMPULAN, KEBIJAKAN PUBLIK & RISET
      ============================================================ -->
-<section class="slide" data-title="17 · Kesimpulan Akhir, Kebijakan Publik & Agenda Riset">
+<section class="slide" data-title="17 · Kesimpulan Akhir & Agenda Riset">
   <header class="s-head">
-    <span class="s-badge"><span class="idx">05</span> BAB V · KESIMPULAN AKHIR, KEBIJAKAN PUBLIK &amp; AGENDA RISET</span>
+    <span class="s-badge"><span class="idx">05</span> BAB V · KESIMPULAN AKHIR &amp; AGENDA RISET</span>
     <span class="s-sheet">SHEET <b>17</b> / 26</span>
   </header>
-  <h2 class="s-title sm anim-fade-up" data-anim="fade-up">Seluruh Hipotesis Terbukti: <span class="hl">Rekomendasi Kebijakan Publik</span> &amp; Agenda Riset Masa Depan</h2>
+  <h2 class="s-title sm anim-fade-up" data-anim="fade-up">Seluruh Hipotesis Terbukti: <span class="hl">Agenda Riset Masa Depan</span></h2>
   <div class="s-rule"></div>
   <div class="s-body">
-    <div class="grid" style="grid-template-columns:.95fr 1.05fr;gap:24px;align-items:start">
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:24px;align-items:start">
       <div class="card accent-top blue anim-fade-left" data-anim="fade-left">
         <div class="card-header"><h3 class="card-title">KESIMPULAN AKHIR PENELITIAN</h3><span class="badge blue">TEMUAN EMPIRIS</span></div>
         <div class="card-content" style="padding-top:6px">
@@ -1641,14 +1675,6 @@ table.tbl{width:100%;border-collapse:collapse;font-family:var(--font-sans);font-
         </div>
       </div>
       <div class="stack anim-fade-right" data-anim="fade-right">
-        <div class="card accent-top">
-          <div class="card-header"><h3 class="card-title">REKOMENDASI REGULATOR &amp; KEBIJAKAN PUBLIK</h3><span class="badge">BI · DKI · YLKI</span></div>
-          <div class="card-content" style="padding-top:4px">
-            <div class="rel" style="padding:8px 0"><span class="nchip">BI</span><div class="d" style="margin:0"><b>Bank Indonesia:</b> memperkuat regulasi standar SLA keandalan infrastruktur QRIS &amp; dompet digital demi kestabilan transaksi.</div></div>
-            <div class="rel" style="padding:8px 0"><span class="nchip">DKI</span><div class="d" style="margin:0"><b>Pemprov DKI Jakarta:</b> mengakselerasi integrasi tiket transportasi perkotaan (JakLingko, TransJakarta, MRT) dengan e-wallet secara terbuka.</div></div>
-            <div class="rel" style="padding:8px 0"><span class="nchip">YLKI</span><div class="d" style="margin:0"><b>BPKN / YLKI:</b> meningkatkan pengawasan transparansi S&amp;K promosi digital guna melindungi konsumen dari promosi manipulatif.</div></div>
-          </div>
-        </div>
         <div class="card accent-top blue">
           <div class="card-header"><h3 class="card-title">AGENDA RISET MASA DEPAN</h3><span class="badge blue">FUTURE RESEARCH</span></div>
           <div class="card-content" style="padding-top:4px">
@@ -1682,6 +1708,12 @@ table.tbl{width:100%;border-collapse:collapse;font-family:var(--font-sans);font-
     <div class="sup-card anim-fade-up anim-delay-3" data-anim="fade-up" style="margin-top:18px;max-width:760px">
       <div class="sup-role">DEWAN PEMBIMBING</div>
       <div class="sup-name">Prof. Dr. Drs. Fatchur Rohman, M.Si.</div>
+      <div class="sup-inst">Pascasarjana FEB Universitas Brawijaya</div>
+    </div>
+    <div class="sup-card anim-fade-up anim-delay-3" data-anim="fade-up" style="margin-top:12px;max-width:760px">
+      <div class="sup-role">DEWAN PENGUJI</div>
+      <div class="sup-name" style="font-size:21px">Raditha Dwi Vata Hapsari, SE., M.M., Ph.D.</div>
+      <div class="sup-name" style="font-size:21px;margin-top:2px">Ida Yulianti, SE., MBA., M.M., Ph.D.</div>
       <div class="sup-inst">Pascasarjana FEB Universitas Brawijaya</div>
     </div>
   </div>
@@ -2159,6 +2191,44 @@ table.tbl{width:100%;border-collapse:collapse;font-family:var(--font-sans);font-
     let idx = 0;
     const total = slides.length;
 
+    /* ===== slide groups =====
+     * MAIN (slides 1–18) and LAMPIRAN / backup (slides 19–total). Arrow keys,
+     * swipe and buttons stay inside the active group — MAIN stops at slide 18.
+     * The floating dock at the bottom switches groups explicitly.
+     */
+    const GROUPS = [
+      { id: 'main', label: 'MAIN', range: '01–18', first: 0, last: Math.min(17, total - 1) },
+      { id: 'side', label: 'LAMPIRAN', range: '19–' + String(total).padStart(2, '0'), first: Math.min(18, total - 1), last: total - 1 }
+    ];
+    let group = 0;
+    let navReady = false;
+
+    const dock = document.createElement('div');
+    dock.className = 'slide-dock';
+    dock.innerHTML =
+      '<span class="dock-tag">DECK</span>' +
+      GROUPS.map(function(g, i){
+        return '<button type="button" class="dock-btn" data-group="' + i + '" title="' +
+          (i === 0 ? 'Sesi utama (slide 1–18)' : 'Lampiran / backup (slide 19–' + total + ')') + '">' +
+          '<b>' + g.label + '</b><span>' + g.range + '</span></button>';
+      }).join('');
+    document.body.appendChild(dock);
+
+    function syncDock(){
+      dock.querySelectorAll('.dock-btn').forEach(function(b){
+        b.classList.toggle('is-on', parseInt(b.getAttribute('data-group'), 10) === group);
+      });
+    }
+    dock.addEventListener('click', function(e){
+      const btn = e.target && e.target.closest ? e.target.closest('.dock-btn') : null;
+      if (!btn) return;
+      const i = parseInt(btn.getAttribute('data-group'), 10);
+      btn.blur();
+      if (i === group) { syncDock(); return; }
+      go(GROUPS[i].first, false, true);
+    });
+    syncDock();
+
     /* ===== BroadcastChannel for presenter sync ===== */
     const CHANNEL_NAME = 'html-ppt-presenter-' + location.pathname;
     let bc;
@@ -2262,15 +2332,25 @@ table.tbl{width:100%;border-collapse:collapse;font-family:var(--font-sans);font-
         overlay.appendChild(text);
         t.appendChild(overlay);
 
-        t.addEventListener('click', () => { go(i); toggleOverview(false); });
+        t.addEventListener('click', () => { go(i, false, true); toggleOverview(false); });
         overview.appendChild(t);
       });
       document.body.appendChild(overview);
     }
 
     /* ===== navigation ===== */
-    function go(n, fromRemote){
+    function go(n, fromRemote, cross){
       n = Math.max(0, Math.min(total-1, n));
+      /* Stay inside the active group unless the caller explicitly crosses
+         (dock buttons, overview grid, hash deep-link). */
+      if (!cross) {
+        const g = GROUPS[group];
+        if (n > g.last) n = g.last;
+        if (n < g.first) n = g.first;
+      }
+      group = (n >= GROUPS[1].first) ? 1 : 0;
+      if (navReady && n === idx && !cross) { syncDock(); return; }
+      navReady = true;
       slides.forEach((s,i) => {
         s.classList.toggle('is-active', i===n);
         s.classList.toggle('is-prev', i<n);
@@ -2318,6 +2398,7 @@ table.tbl{width:100%;border-collapse:collapse;font-family:var(--font-sans);font-
       if (!fromRemote && bc) {
         bc.postMessage({ type: 'go', idx: n });
       }
+      syncDock();
     }
 
     /* ===== listen for remote navigation / theme changes ===== */
@@ -3040,6 +3121,8 @@ table.tbl{width:100%;border-collapse:collapse;font-family:var(--font-sans);font-
 
     document.addEventListener('keydown', function (e) {
       if (e.metaKey||e.ctrlKey||e.altKey) return;
+      /* let the floating dock buttons handle their own Enter / Space */
+      if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest && e.target.closest('.slide-dock')) return;
       switch (e.key) {
         case 'ArrowRight': case ' ': case 'PageDown': case 'Enter': go(idx+1); e.preventDefault(); break;
         case 'ArrowLeft': case 'PageUp': case 'Backspace': go(idx-1); e.preventDefault(); break;
@@ -3114,7 +3197,7 @@ table.tbl{width:100%;border-collapse:collapse;font-family:var(--font-sans);font-
     // hash deep-link
     function fromHash(){
       const m = /^#\/(\d+)/.exec(location.hash||'');
-      if (m) go(Math.max(0, parseInt(m[1],10)-1));
+      if (m) go(Math.max(0, parseInt(m[1],10)-1), false, true);
     }
     window.addEventListener('hashchange', fromHash);
     fromHash();
